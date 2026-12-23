@@ -1,0 +1,25 @@
+name: Add 2027 support
+
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - .github/scripts/add-2027.py
+      - .github/january_2027_preset.js
+      - .github/workflows/add-2027.yml
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/add-2027.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js 2026/ 2027/
+          git diff --cached --quiet || git commit -m "Add 2027 year with January roster and updated hour rules (D*=4u, K=8u)"
+          git push
