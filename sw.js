@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'rooster-v21';
-const ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './oktober-2026.jpg', './november-2026.jpeg', './december-2026.jpeg']  /* query-busted in page */;
+const CACHE = 'rooster-v22';
+const ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './oktober-2026.jpg', './november-2026.jpeg', './december-2026.jpeg', './2027/january-2027.jpeg']  /* query-busted in page */;
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
