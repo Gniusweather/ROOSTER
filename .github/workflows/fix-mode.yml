@@ -1,0 +1,21 @@
+name: Fix mode init
+
+on:
+  push:
+    paths: ['.github/scripts/fix-mode.py']
+  workflow_dispatch: {}
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/fix-mode.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          git diff --cached --quiet || git commit -m "Fix: mode used before declaration broke app"
+          git push
