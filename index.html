@@ -2019,8 +2019,14 @@ function personCard(name, days, total, brk, filterKey){
           const ot = gmaOvertime(current, total);
           const otColor = ot > 0 ? '#fbbf24' : (ot < 0 ? '#94a3b8' : accent);
           const otLabel = ot > 0 ? ('+' + ot + 'U') : (ot + 'U');
+          let feestdagen = '';
+          if(current === 'January' && (typeof mode !== 'undefined' && mode === '2027')){
+            feestdagen = `<div class="person-card-row">FEESTDAGEN <span style="color:#f87171">4U</span></div>
+          <div style="font-size:9px;color:var(--ts);margin-top:-2px;margin-bottom:4px">Nieuwjaar 4u × 25.9 = 103.60 XCG</div>`;
+          }
           return `<div class="person-card-row">OVERUREN <span style="color:${otColor}">${otLabel}</span></div>
-          <div style="font-size:9px;color:var(--ts);margin-top:-2px;margin-bottom:4px">contract ${base}u · totaal ${total}u</div>`;
+          <div style="font-size:9px;color:var(--ts);margin-top:-2px;margin-bottom:4px">contract ${base}u · totaal ${total}u</div>
+          ${feestdagen}`;
         })() : ''}
       </summary>
       <div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.07)">
