@@ -1276,7 +1276,16 @@ function buildTabs(){
   b27.className='tab-btn'+(mode==='2027'?' active':'');
   b27.textContent='📂 2027';
   b27.style.cssText='background:#1a1a2e;border-color:#60a5fa;color:#60a5fa;font-weight:800;';
-  b27.onclick=()=>{ mode='2027'; window._year='2027'; current='January'; render(); };
+  b27.onclick=()=>{ 
+    mode='2027'; 
+    window._year='2027'; 
+    current='January'; 
+    // Reload January from PRESET2027
+    if(typeof PRESET2027!=='undefined' && PRESET2027.January){
+      store.January = PRESET2027.January.map(r=>({...r}));
+    }
+    render(); 
+  };
   el.appendChild(b27);
 
   MONTHS.forEach(m=>{
@@ -1286,7 +1295,16 @@ function buildTabs(){
     b.dataset.month = m;
     // Dot marks the real calendar month in the strip
     b.textContent = (m===_todayMonth) ? (m + ' ·') : m;
-    b.onclick=()=>{ mode='2026'; window._year='2026'; current=m; render(); };
+    b.onclick=()=>{ 
+    mode='2026'; 
+    window._year='2026'; 
+    current=m; 
+    // Reload from PRESET if switching back
+    if(PRESET[m] && !localStorage.getItem('r26_'+m)){
+      store[m] = PRESET[m].map(r=>({...r}));
+    }
+    render(); 
+  };
     el.appendChild(b);
   });
 
