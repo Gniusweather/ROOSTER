@@ -1092,7 +1092,7 @@ MONTHS.forEach((m,i)=>{
     d = null;
     revMismatch = true;
   }
-  const src = (mode==='2027' && typeof PRESET2027!=='undefined' && PRESET2027[m]) ? PRESET2027[m] : (PRESET[m]||null);
+  const src = (typeof PRESET2027!=='undefined' && PRESET2027[m] && window._year==='2027') ? PRESET2027[m] : (PRESET[m]||null);
   store[m] = d || (src ? src.map(r=>({...r})) : emptyMonth(i));
   if(revMismatch){
     try{
@@ -1275,7 +1275,7 @@ function buildTabs(){
   b27.className='tab-btn'+(mode==='2027'?' active':'');
   b27.textContent='📂 2027';
   b27.style.cssText='background:#1a1a2e;border-color:#60a5fa;color:#60a5fa;font-weight:800;';
-  b27.onclick=()=>{ mode='2027'; current='January'; render(); };
+  b27.onclick=()=>{ mode='2027'; window._year='2027'; current='January'; render(); };
   el.appendChild(b27);
 
   MONTHS.forEach(m=>{
@@ -1285,7 +1285,7 @@ function buildTabs(){
     b.dataset.month = m;
     // Dot marks the real calendar month in the strip
     b.textContent = (m===_todayMonth) ? (m + ' ·') : m;
-    b.onclick=()=>{ mode='2026'; current=m; render(); };
+    b.onclick=()=>{ mode='2026'; window._year='2026'; current=m; render(); };
     el.appendChild(b);
   });
 
@@ -2192,6 +2192,7 @@ const _todayDate  = _today.getDate();
 
 // Always open on the month we are in (2026 calendar)
 mode = '2026';
+window._year = '2026';
 current = MONTHS[_today.getMonth()];
 
 buildTabs();
