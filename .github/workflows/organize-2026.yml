@@ -1,0 +1,21 @@
+name: Organize 2026
+
+on:
+  push:
+    paths: ['.github/scripts/organize-2026.py']
+  workflow_dispatch: {}
+
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/organize-2026.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add 2026/ index.html sw.js
+          git diff --cached --quiet || git commit -m "Organize 2026 images into folder, default to January 2027"
+          git push
