@@ -1552,10 +1552,10 @@ function calc2026Yearly(){
   let totalHrs=0;
   const monthly = {};
   MONTHS.forEach(m=>{
-    let hrs=0;
-    (store[m]||[]).forEach(r=>{ hrs += hrs(r.gma2); });
-    monthly[m] = hrs;
-    totalHrs += hrs;
+    let mHrs=0;
+    (store[m]||[]).forEach(r=>{ mHrs += hrs(r.gma2); });
+    monthly[m] = mHrs;
+    totalHrs += mHrs;
   });
   return { totalHrs, monthly, contract: CONTRACT*12 };
 }
