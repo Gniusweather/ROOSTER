@@ -1283,7 +1283,13 @@ function buildTabs(){
   b26.className='tab-btn'+(mode==='2026'?' active':'');
   b26.textContent='📂 2026';
   b26.style.cssText='background:#2e1a1a;border-color:#f87171;color:#f87171;font-weight:800;';
-  b26.onclick=()=>{ render2026(); };
+  b26.onclick=()=>{ 
+    mode='2026'; 
+    window._year='2026'; 
+    // Reload January from original PRESET (2026 data)
+    if(PRESET.January){ store.January = PRESET.January.map(r=>({...r})); }
+    render2026(); 
+  };
   el.appendChild(b26);
 
   const b27=document.createElement('button');
@@ -1582,7 +1588,7 @@ function render2026(){
     const col = diff>0 ? '#fbbf24' : (diff<0 ? '#94a3b8' : '#4ade80');
     const sign = diff>0 ? '+' : '';
     return `<tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
-      <td style="padding:8px;cursor:pointer;color:#60a5fa" onclick="mode='2026';current='${m}';render();">${m}</td>
+      <td style="padding:8px;cursor:pointer;color:#60a5fa" onclick="mode='2026';window._year='2026';current='${m}';if(PRESET['${m}']){store['${m}']=PRESET['${m}'].map(r=>({...r}));}render();">${m}</td>
       <td style="padding:8px;text-align:right;color:#4ade80">${h}u</td>
       <td style="padding:8px;text-align:right;color:var(--ts)">144u</td>
       <td style="padding:8px;text-align:right;color:${col}">${sign}${diff}u</td>
