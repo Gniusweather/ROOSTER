@@ -1076,7 +1076,7 @@ const MULTI_PERSON_MONTHS = Object.keys(MULTI_PERSON_COLUMNS);
 const PRESET_REV = { October: 2, November: 1, December: 2 };
 
 // Shipped roster photos. A user upload in localStorage still wins.
-const BUILTIN_IMGS = { October: 'oktober-2026.jpg', November: 'november-2026.jpeg?v=20261105', December: 'december-2026.jpeg', January: '2027/january-2027.jpeg' };
+const BUILTIN_IMGS = { October: '2026/oktober-2026.jpg', November: '2026/november-2026.jpeg', December: '2026/december-2026.jpeg', January: '2027/january-2027.jpeg' };
 
 // ══════════════════════════════════════════
 //  STORE
@@ -2223,10 +2223,13 @@ const _todayMonth = _today.getFullYear()===2026 ? MONTHS[_today.getMonth()] : nu
 const _todayDate  = _today.getDate();
 
 // Always open on the month we are in (2026 calendar)
-mode = '2026';
-window._year = '2026';
-current = MONTHS[_today.getMonth()];
+mode = '2027';
+window._year = '2027';
+current = 'January';
 
+if(mode==='2027' && typeof PRESET2027!=='undefined' && PRESET2027.January){
+  store.January = PRESET2027.January.map(r=>({...r}));
+}
 buildTabs();
 render();
 
