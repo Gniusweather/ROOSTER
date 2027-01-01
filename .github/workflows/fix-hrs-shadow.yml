@@ -1,0 +1,21 @@
+name: Fix hrs shadow
+
+on:
+  push:
+    paths: ['.github/scripts/fix-hrs-shadow.py']
+  workflow_dispatch: {}
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/fix-hrs-shadow.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          git diff --cached --quiet || git commit -m "Fix: hrs variable shadowed function in 2026 overview"
+          git push
