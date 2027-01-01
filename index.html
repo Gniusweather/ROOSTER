@@ -1905,7 +1905,7 @@ function render(){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.month===m || (mode==='2025' && b.textContent.includes('2025'))));
 
   // Header
-  document.getElementById('hTitle').textContent = `${m} 2026`;
+  document.getElementById('hTitle').textContent = `${m} ${mode==='2027' ? '2027' : '2026'}`;
   document.getElementById('hSub').textContent   = `Maandplanning – ${store[m].length} dagen`;
 
   // Original sheet photo, same slot treatment as a saved month photo.
