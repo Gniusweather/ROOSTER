@@ -1,0 +1,21 @@
+name: Fix title year
+
+on:
+  push:
+    paths: ['.github/scripts/fix-title-year.py']
+  workflow_dispatch: {}
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/fix-title-year.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          git diff --cached --quiet || git commit -m "Show 2027 in title when viewing January 2027"
+          git push
